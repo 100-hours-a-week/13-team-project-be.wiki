@@ -1,5 +1,6 @@
-<img width="3320" height="2312" alt="Mat-chimban (2)" src="https://github.com/user-attachments/assets/a28b78c2-b312-4e11-822f-fff8176ce255" />
-ERDCLOUD 주소: https://www.erdcloud.com/d/zKdcqvAJPnzSPJ3cg
+
+[ERDCloud 다이어그램 바로가기](https://www.erdcloud.com/d/zKdcqvAJPnzSPJ3cg)
+
 
 <h2>사용자/인증/약관 도메인</h2>
 <h3>1. users(사용자)</h3>
