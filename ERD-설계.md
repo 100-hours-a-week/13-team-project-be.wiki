@@ -434,6 +434,7 @@ UNIQUE(id, host_user_id)
     - selection_status: 모임원들의 메뉴 배정 상태에 따라 정산 과정을 파악하기 위해 저장
         - 모든 모임원들의 상태가 SUBMITTED 면 정산 계산 시작
     - payment_requested_at, payment_confirmed_at: 기록 및 알림을 위해 저장
+    - 금액은 부동소수점 오차 방지 및 본 서비스의 정산 단위가 원(KRW)단위 이므로 BIGINT로 저장
 
 ---
 
