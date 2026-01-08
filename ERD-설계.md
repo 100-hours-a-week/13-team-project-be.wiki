@@ -3,36 +3,6 @@
 
 
 <h2>사용자/인증/약관 도메인</h2>
-<h3>1. users(사용자)</h3>
-<ul>
-<li><strong>설명</strong>: 사용자의 기본 프로필/상태를 저장하는 기준 테이블</li>
-<li><strong>컬럼</strong></li>
-</ul>
-
-컬럼명 | 타입 | 널 허용 | default value | 설명 및 특이사항
--- | -- | -- | -- | --
-id | BIGINT | N | AUTO_INCREMENT | PK
-nickname | VARCHAR(30) | N |   | 닉네임
-profile_image_url | VARCHAR(500) | Y | NULL | oauth 프로필 이미지 URL
-email | VARCHAR(255) | Y | NULL | oauth 이메일 정보
-status | ENUM('PENDING','ACTIVE','DELETED') | N | 'PENDING' | 가입 진행/활성/탈퇴 상태
-terms_version | VARCHAR(10) | Y | NULL | 동의한 이용약관 버전
-privacy_version | VARCHAR(10) | Y | NULL | 동의한 개인정보처리방침 버전
-created_at | DATETIME | N | CURRENT_TIMESTAMP | 생성일시
-updated_at | DATETIME | N | CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP | 수정일시
-is_guest | BOOLEAN | N |   | 게스트 여부
-guest_uuid | Binary16 type | Y |   | 게스트 uuid
-
-
-<ul>
-<li><strong>테이블 특이사항</strong>
-<ul>
-<li>현재 쿠폰종류는 슈퍼라이크 쿠폰 1종류로 고정인 상태</li>
-<li>비즈니스 로직에서 ENUM으로 관리 예정</li>
-</ul>
-</li>
-</ul>
-<!-- notionvc: 3e41fe9d-10ca-4431-9ff1-75bec411cf82 -->## 사용자/인증/약관 도메인
 
 ### 1. users(사용자)
 
