@@ -276,8 +276,7 @@ UNIQUE(id, host_user_id)
 | 컬럼명 | 타입 | 널 허용 | default value | 설명 및 특이사항 |
 | --- | --- | --- | --- | --- |
 | id | BIGINT | N |  | PK |
-| meeting_id | BIGINT | N |  |  FK → [meetings.id](http://meetings.id/) |
-| restaurant_id | BIGINT | N |  | FK → [restaurants.id](http://restaurants.id/) |
+| candidate_id | BIGINT | N |  |  FK → [meetings_restautant_candidates.id](http://meetings.id/) |
 | selected_at | DATETIME | Y | NULL | 최종 선택 시각 |
 
 ### 5. reviews(리뷰)
