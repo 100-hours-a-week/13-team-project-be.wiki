@@ -1,3 +1,4 @@
+[노션 페이지](https://www.notion.so/ERD-2df0aa1a52008041b7e0ed6237b597be?source=copy_link)
 
 [ERDCloud 다이어그램 바로가기](https://www.erdcloud.com/d/zKdcqvAJPnzSPJ3cg)
 
