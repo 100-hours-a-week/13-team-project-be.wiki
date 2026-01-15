@@ -208,8 +208,8 @@ UNIQUE(id, host_user_id)
 | read_at | DATETIME | Y | NULL | 읽음 처리 시각 |
 | is_delete | BOOLEAN | N | FALSE | 소프트 삭제 |
 | created_at | DATETIME | N | CURRENT_TIMESTAMP | 생성일시 |
-- **테이블 특이사항**
-     커버링 인덱스
+- **테이블 특이사항**    
+     (커버링 인덱스)
     - INDEX(user_id, is_delete, created_at, id, read_at, noti_type, title, target_id)
 
 ---
