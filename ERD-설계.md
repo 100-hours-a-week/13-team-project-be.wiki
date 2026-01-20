@@ -76,6 +76,7 @@
 | id | BIGINT | N |  | PK |
 | terms_content | TEXT | N |  | 약관 본문 |
 | terms_version | VARCHAR(10) | N |  |  |
+| created_at | DATETIME | N |  |  |
 | is_required | BOOLEAN | N |  | 동의 필수 여부 |
 - **테이블 특이사항**
 
