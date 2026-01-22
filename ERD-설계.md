@@ -16,7 +16,7 @@
 | nickname | VARCHAR(30) | N |  | 닉네임 |
 | profile_image_url | VARCHAR(500) | Y | NULL | oauth 프로필 이미지 URL |
 | email | VARCHAR(255) | Y | NULL | oauth 이메일 정보 |
-| status | ENUM('PENDING','ACTIVE','DELETED') | N | 'PENDING' | 가입 진행/활성/탈퇴 상태 |
+| status | ENUM('PENDING','ACTIVE','DELETED','ONBOARDING') | N | 'PENDING' | 가입 진행/활성/탈퇴 상태 |
 | terms_version | VARCHAR(10) | Y | NULL | 동의한 이용약관 버전 |
 | privacy_version | VARCHAR(10) | Y | NULL | 동의한 개인정보처리방침 버전 |
 | created_at | DATETIME | N | CURRENT_TIMESTAMP | 생성일시 |
@@ -33,6 +33,10 @@
         - PK를 랜덤 UUID로 사용하면 B-Tree에서 랜덤 삽입이 발생해 페이지 split/단편화가 증가할 수 있고, 또한 PK가 모든 보조 인덱스에 포함(포인터로 저장)되어 인덱스 크기와 I/O가 증가할 수 있어, 내부 식별자는 BIGINT를 사용한다.
         - InnoDB는 **PK가 클러스터 인덱스이기에 더더욱 체감이 심하다 (mysql)**
 
+	PENDING,//(약관 미완료 / 가입 미완료 상태 Oauth 연동만 된 상태)
+	ACTIVE, // 성공적으로 회원가입을 한 상태
+        ONBOARDING, //취향을 입력하지 않은 상태 (약관 동의는 한 상태)
+	DELETED // 탈퇴한 상태
 ### 2. oauth_accounts(OAuth 계정)
 
 - **설명**: 외부 OAuth 계정과 내부 `users`를 매핑. 멀티 OAuth 확장 대비.
