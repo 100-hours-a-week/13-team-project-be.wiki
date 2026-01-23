@@ -1,6 +1,5 @@
 <h1>개발 일정 (Jan–Mar 2026)</h1>
 <hr>
-<h2>Lucas.kim</h2>
 <h2>1) 1월 캘린더 (Week View)</h2>
 <h3>Jan 2026 (W1–W5)</h3>
 
@@ -24,5 +23,3 @@ W4 (Jan 26–Feb 1) | jwt refresh token redis에 저장 및 rtr 전략 추가 �
 메인페이지 제작 (api포함) (3시간) | 코드 리펙토링 및 최적화 | 코드 리펙토링 및 최적화 |   |   |   |   |   |  
 W5 (Feb 2–8) |   |   |   |   |   |   |   |  
 
-
-<!-- notionvc: f4249778-6b95-4535-873e-6a7f5a6d34ea -->
