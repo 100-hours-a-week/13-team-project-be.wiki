@@ -83,7 +83,7 @@ version | VARCHAR(10) | N |   | 약관 버전
 is_required | BOOLEAN | N | FALSE | 동의 필수 여부
 created_at | DATETIME | N | CURRENT_TIMESTAMP | 생성 일시
 
-- **테이블 특이사항**
+- 테이블 특이사항
 UNIQUE("policy_type", "terms_version")
 
 ---
