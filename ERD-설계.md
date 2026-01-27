@@ -94,6 +94,8 @@ UNIQUE("policy_type", "terms_version")
 
 - **설명**: 음식 카테고리 마스터(한식/중식/…).
 - **컬럼**
+
+
 컬럼명 | 타입 | 널 허용 | default value | 설명 및 특이사항
 -- | -- | -- | -- | --
 id | BIGINT | N | AUTO_INCREMENT | PK
@@ -101,6 +103,8 @@ category_name | VARCHAR(30) | N |   | 카테고리 이름(알러지 포함)
 category_code | VARCHAR(50) | N |   | 카테고리 코드 (UNIQUE)
 food_category_type | ENUM | N |   | 카테고리 타입 (FOOD / ALLERGY 등)
 emoji | VARCHAR(10) | N |   | 카테고리 이모지
+
+
 
 </div></div>
 - **테이블 특이사항**
