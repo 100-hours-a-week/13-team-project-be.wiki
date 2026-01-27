@@ -64,7 +64,7 @@
 | user_id | BIGINT | N |  |  FK → [users.id](http://users.id/) |
 | policy_id | BIGINT | N |  | FK → [policy.id](http://policy.id/) |
 | accepted_at | DATETIME | N | CURRENT_TIMESTAMP | 동의 시각 |
-**테이블 특이사항**
+- **테이블 특이사항**
 
 ### 4. policy(정책)
 
