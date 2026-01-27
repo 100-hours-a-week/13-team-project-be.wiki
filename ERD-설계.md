@@ -71,14 +71,20 @@
 - **설명**: 이용약관 버전별 본문 저장.
 - **컬럼**
 
-| 컬럼명 | 타입 | 널 허용 | default value | 설명 및 특이사항 |
-| --- | --- | --- | --- | --- |
-| id | BIGINT | N |  | PK |
-| terms_content | TEXT | N |  | 약관 본문 |
-| terms_version | VARCHAR(10) | N |  |  |
-| created_at | DATETIME | N |  |  |
-| is_required | BOOLEAN | N |  | 동의 필수 여부 |
+
+컬럼명 | 타입 | 널 허용 | default value | 설명 및 특이사항
+-- | -- | -- | -- | --
+id | BIGINT | N |   | PK
+type | VARCHAR(20) | N |   | 정책/약관 종류 (TERMS, PRIVACY 등)
+title | VARCHAR(255) | N |   | 약관 제목
+summary | VARCHAR(255) | N |   | 약관 요약
+content | TEXT | N |   | 약관 본문
+version | VARCHAR(10) | N |   | 약관 버전
+is_required | BOOLEAN | N | FALSE | 동의 필수 여부
+created_at | DATETIME | N | CURRENT_TIMESTAMP | 생성 일시
+
 - **테이블 특이사항**
+UNIQUE("policy_type", "terms_version")
 
 ---
 
@@ -88,11 +94,17 @@
 
 - **설명**: 음식 카테고리 마스터(한식/중식/…).
 - **컬럼**
+컬럼명 | 타입 | 널 허용 | default value | 설명 및 특이사항
+-- | -- | -- | -- | --
+id | BIGINT | N | AUTO_INCREMENT | PK
+category_name | VARCHAR(30) | N |   | 카테고리 이름(알러지 포함)
+category_code | VARCHAR(50) | N |   | 카테고리 코드 (UNIQUE)
+food_category_type | ENUM | N |   | 카테고리 타입 (FOOD / ALLERGY 등)
+emoji | VARCHAR(10) | N |   | 카테고리 이모지
 
-| 컬럼명 | 타입 | 널 허용 | default value | 설명 및 특이사항 |
-| --- | --- | --- | --- | --- |
-| id | BIGINT | N | AUTO_INCREMENT | PK |
-| category_name | VARCHAR(30) | N |  | 카테고리명 |
+</div></div>
+- **테이블 특이사항**
+    - UNIQUE("category_code", "category_type")
 
 ### 2. member_category_mapping(회원-카테고리 매핑)
 
@@ -105,6 +117,7 @@
 | user_id | BIGINT | N |  | FK → [users.id](http://users.id/) |
 | category_id | BIGINT | N |  | FK → food_category.id |
 | type | ENUM('ALLERGY','PREFERENCE','DISLIKE') | N |  | 관계 종류 |
+
 - **테이블 특이사항**
     - UNIQUE(member, category id): 한 유저가 같은 카테고리를 선호 + 비선호로 동시에 못 넣는 제약을 위하여
 
